@@ -35,3 +35,8 @@ Running
 
 Dropping files onto the window, or double-clicking one when astevalis is the
 registered application on macOS, opens them as well.
+
+Acknowlegements and License
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`
+
+.. literalinclude:: ../LICENSE

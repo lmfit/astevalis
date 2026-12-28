@@ -17,7 +17,7 @@ readme = "README.md"
 authors = [
   {name = "Matthew Newville", email = "matt.newville@gmail.com"}
   ]
-license = "MIT"
+license = "LGPL-2.0-or-later"
 license-files = ["LICENSE"]
 keywords = ["asteval", "AST", "expression evaluation", "eval", "wxPython"]
 classifiers = [
