@@ -37,6 +37,9 @@ def make_asteval(writer=None, err_writer=None):
     for name in list(aeval.symtable.keys()):
         if hasattr(math, name):
             del aeval.symtable[name]
+    aeval.symtable['getattr'] = getattr
+    aeval.symtable['setattr'] = setattr
+    aeval.symtable['hasattr'] = hasattr
     aeval.symtable['np'] = np
     aeval.symtable['math'] = math
     return aeval
