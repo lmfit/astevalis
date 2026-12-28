@@ -34,7 +34,7 @@ except AttributeError:
     pass
 
 SKIP_TOPNAMES = ('True', 'False', 'None', 'type', #
-                 'isinstance', 'id', 'input', 'raw_input'.
+                 'isinstance', 'id', 'input', 'raw_input',
                  'filling', 'notebook', 'format', 'shell', 'type')
 
 class FillingTree(wx.TreeCtrl):

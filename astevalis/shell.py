@@ -220,7 +220,7 @@ wxPython PlatformInfo: %s
 Platform: %s"""
 
 # Run at start-up if it exists (PYTHONSTARTUP is deliberately ignored).
-STARTUP_SCRIPT = os.path.join(os.path.expanduser('~'), '.astish')
+STARTUP_SCRIPT = os.path.join(os.path.expanduser('~'), '.astevalis')
 
 
 class Shell(CompletionMixin, editwindow.EditWindow):
@@ -399,7 +399,7 @@ class Shell(CompletionMixin, editwindow.EditWindow):
 
 
     def execStartupScript(self, startupScript):
-        """Execute the user's ~/.astish startup script if they have one."""
+        """Execute the user's ~/.astevalis startup script if they have one."""
         if startupScript and os.path.isfile(startupScript):
             text = 'Startup script executed: ' + startupScript
             self.push('print(%r)' % text)

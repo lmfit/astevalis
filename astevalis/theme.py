@@ -1,4 +1,4 @@
-"""Automatic Dark / Light mode for astish, driven by wxutils.
+"""Automatic Dark / Light mode for astevalis, driven by wxutils.
 
 ``wxutils`` polls the operating system's appearance and calls registered
 callbacks when it changes.  :class:`ThemeManager` registers one such callback
