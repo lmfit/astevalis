@@ -33,7 +33,7 @@ try:
 except AttributeError:
     pass
 
-SKIP_TOPNAMES = ('True', 'False', 'None', 'type', #
+SKIP_TOPNAMES = ('True', 'False', 'None', 'type',
                  'isinstance', 'id', 'input', 'raw_input',
                  'filling', 'notebook', 'format', 'shell', 'type')
 
@@ -54,9 +54,9 @@ class FillingTree(wx.TreeCtrl):
             rootObject = __main__.__dict__
             self.rootIsNamespace = True
         if rootObject is __main__.__dict__ and rootLabel is None:
-            rootLabel = 'locals()'
+            rootLabel = 'symbols'
         if not rootLabel:
-            rootLabel = 'Ingredients'
+            rootLabel = 'symbols'
         self.rootObjectID  = id(rootObject)
         self.item = self.root = self.AddRoot(rootLabel, -1, -1, rootObject)
         self.SetItemHasChildren(self.root, self.objHasChildren(rootObject))
@@ -118,7 +118,7 @@ class FillingTree(wx.TreeCtrl):
             and hasattr(obj, 'keys')):
             return obj
         d = {}
-        if isinstance(obj, BASICTYPES):
+        if isinstance(obj, BASICTYPES) or 'wx._core' in str(otype):
             return d
         if isinstance(obj, (list, tuple)):
             for n in range(len(obj)):
@@ -143,7 +143,7 @@ class FillingTree(wx.TreeCtrl):
         obj = self.GetItemData(item)
 
         children = self.objGetChildren(obj)
-        # print(' children ', children)
+
         if not children:
             return
         keys = sorted(children, key=lambda x: str(x).lower())
@@ -181,7 +181,7 @@ class FillingTree(wx.TreeCtrl):
         if wx.Platform == '__WXMSW__':
             if obj is None: # Windows bug fix.
                 return
-        if not isinstance(obj, BASICTYPES):
+        if isinstance(obj, BASICTYPES):
             self.SetItemHasChildren(item, False) # self.objHasChildren(obj))
 
         otype = type(obj)
