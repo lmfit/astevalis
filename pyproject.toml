@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "setuptools_scm>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+write_to = "astevalis/version.py"
+version_scheme = "post-release"
+
+[tool.setuptools.packages.find]
+include = ["astevalis"]
+
+[project]
+name = "astevalis"
+dynamic = ["version"]
+description = "Interactive Shell and Editor (IDE) for asteval, built with wxPython"
+readme = "README.md"
+authors = [
+  {name = "Matthew Newville", email = "matt.newville@gmail.com"}
+  ]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["asteval", "AST", "expression evaluation", "eval", "wxPython"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15"
+    ]
+
+requires-python = ">=3.12"
+dependencies = [
+    "asteval>=1.0.10",
+    "wxPython>=4.3.0",
+   "wxutils>=2026.1.0",
+    "numpy>=2.2",
+   "pyobjc-framework-Cocoa; platform_system == 'Darwin'",
+   "packaging",
+   "pyshortcuts>=1.9.9",
+   "platformdirs",
+]
+
+[project.scripts]
+astevalis = "astevalis.app:main"
+
+
+[project.urls]
+Homepage = " https://github.com/lmfit/astevalis"
+Documentation = "https://lmfit.github.io/astevalis/"
+Tracker = "https://github.com/lmfit/astevalis/issues"
+
+[project.optional-dependencies]
+plot = ["wxmplot"]
+dev = ["build", "twine"]
+doc = ["Sphinx", "sphinx-breeze-theme"]
+test = ["pytest", "pytest-cov", "coverage"]
+all = ["astevalis[dev, doc, test, plot]"]
