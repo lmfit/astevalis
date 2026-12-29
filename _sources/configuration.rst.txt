@@ -1,3 +1,5 @@
+.. include:: _config.rst
+
 Configuration
 ===============
 
