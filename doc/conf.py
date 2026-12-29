@@ -9,6 +9,7 @@ extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.napoleon',
               'sphinx.ext.intersphinx',
               'sphinx_copybutton',
+              "sphinx_design",
               'sphinx_design']
 
 intersphinx_mapping = {'py': ('https://docs.python.org/3/', None),
@@ -29,18 +30,16 @@ add_function_parentheses = True
 add_module_names = True
 pygments_style = 'sphinx'
 
+html_logo = "_static/astevalis.png"
 html_theme = 'breeze'
 html_title = 'Astevalis: Editor and Shell for asteval'
 html_short_title = 'Astevalis'
+html_theme_options = {"external_links": ["https://github.com/lmfit/astevalis"]}
+html_sidebars = {
+  'index': ["indexsidebar.html",  "sourcelink.html", "searchbox.html"],
+  "*": [ "localtoc.html",  "relations.html", "sourcelink.html", "searchbox.html"]
+}
+
 html_static_path = ['_static']
 html_show_sourcelink = True
 htmlhelp_basename = 'astevalisdoc'
-
-rst_epilog = """
-.. _asteval: https://lmfit.github.io/asteval/
-.. _wxPython: https://wxpython.org/
-.. _numpy: https://numpy.org/
-.. _wxmplot: https://seescience.github.io/wxmplot/
-.. _wxutils: https://github.com/newville/wxutils
-.. _pyshortcuts: https://github.com/newville/pyshortcuts
-"""
