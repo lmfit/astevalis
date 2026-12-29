@@ -1,5 +1,7 @@
-The Shell
-===========
+.. include:: _config.rst
+
+Astevalis Shell
+=====================
 
 The lower part of the window is an interactive shell.  Type a statement and
 press ``Enter``.  Statements that are not yet complete -- a line ending in
@@ -19,7 +21,47 @@ Everything is run by asteval, so the usual asteval rules apply: see the
 printed as one short message, without a traceback.  The value of the last
 expression is stored in ``_``.
 
-The command history is available with the up and down arrow keys.
+The `help()` function will show keybindings for using the Shell, or
+help on a particular object.
+
+
+Keybindings
+~~~~~~~~~~~~~~~~
+
+The interactive shell supports several Key bindings or easy navigation:
+
+=================  ==================================================================
+Home               Go to the beginning of the command or line.
+Shift+Home         Select to the beginning of the command or line.
+Shift+End          Select to the end of the line.
+End                Go to the end of the line.
+Ctrl+C             Copy selected text, removing prompts.
+Ctrl+Shift+C       Copy selected text, retaining prompts.
+Alt+C              Copy to the clipboard, including prefixed prompts.
+Ctrl+X             Cut selected text.
+Ctrl+V             Paste from clipboard.
+Ctrl+Shift+V       Paste and run multiple commands from clipboard.
+Ctrl+Up Arrow      Retrieve Previous History item.
+Alt+P              Retrieve Previous History item.
+Ctrl+Down Arrow    Retrieve Next History item.
+Alt+N              Retrieve Next History item.
+Shift+Up Arrow     Insert Previous History item.
+Shift+Down Arrow   Insert Next History item.
+F8                 Command-completion of History item.
+                   (Type a few characters of a previous command and press F8.)
+Ctrl+Enter         Insert new line into multiline command.
+Ctrl+]             Increase font size.
+Ctrl+[             Decrease font size.
+Ctrl+=             Default font size.
+Ctrl-Space         Show Auto Completion.
+Ctrl-Alt-Space     Show Help (aka CallTip) for an object.
+Shift+Enter        Complete Text from History.
+Ctrl+F             Search
+F3                 Search next
+Ctrl+H             "hide" lines containing selection / "unhide"
+F12                on/off "free-edit" mode
+=================  ==================================================================
+
 
 Namespace
 ~~~~~~~~~~~
@@ -61,10 +103,10 @@ and a list of the candidates is shown, with an icon for functions, modules,
 variables and keywords.  Nothing is completed inside strings or comments.
 
 ``Ctrl+I`` (*Show Hint*) describes the name at the cursor in the status bar
-and the Calltip tab, and the status bar updates as you move around.
+and the Help tab, and the status bar updates as you move around.
 
-Function Help, or Calltips
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Function Help (aka Calltip)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~!~
 
 When you type ``(`` or ``,`` after a function, its signature and docstring
 are placed in the **Help** tab, and that tab is brought to the front.  No

@@ -2,7 +2,7 @@ The Editor
 ============
 
 *File > New* (``Ctrl+N``) and *File > Open...* (``Ctrl+O``) open a file as a
-new tab, next to the Namespace, Calltip and History tabs.  The tab is named
+new tab, next to the Help, Symbols, and History tabs.  The tab is named
 for the file and gets a ``*`` while it has unsaved changes.  At startup no
 file is open, so the shell has most of the window.
 
@@ -14,10 +14,10 @@ file is open, so the shell has most of the window.
    shell.
 
 The editor has line numbers, Python syntax highlighting, automatic
-indentation after a ``:``, brace matching and a marker at column 79.  The
-same tab completion, hints and calltips as the shell work in the editor, and
-a completion list appears automatically after three typed letters (switch
-this off in the *View* menu).
+indentation after a ``:``, brace matching and a marker at column 79.
+The same tab completion, hints and function help as the shell work in
+the editor, and a completion list appears automatically after three
+typed letters (switch this off in the *View* menu).
 
 Running code
 ~~~~~~~~~~~~~~
