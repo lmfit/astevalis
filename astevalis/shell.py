@@ -141,7 +141,7 @@ Ctrl+]            Increase font size.
 Ctrl+[            Decrease font size.
 Ctrl+=            Default font size.
 Ctrl-Space        Show Auto Completion.
-Ctrl-Alt-Space    Show Call Tip.
+Ctrl-Alt-Space    Show Help (aka CallTip) for object.
 Shift+Enter       Complete Text from History.
 Ctrl+F            Search
 F3                Search next
