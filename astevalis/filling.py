@@ -66,6 +66,18 @@ class FillingTree(wx.TreeCtrl):
         self.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self.OnItemActivated, id=self.GetId())
         if not static:
             dispatcher.connect(receiver=self.push, signal='Interpreter.push')
+        dispatcher.connect(receiver=self._fontsizer, signal='FontIncrease')
+        dispatcher.connect(receiver=self._fontsizer, signal='FontDecrease')
+
+
+
+    def _fontsizer(self, signal, event=None):
+        font = self.GetFont()
+        psize = font.GetPointSize()
+        sign = 1 if signal == 'FontIncrease' else -1
+        font.SetPointSize(psize + sign)
+        self.SetFont(font)
+
 
     def push(self, command, more):
         """Receiver for Interpreter.push signal."""

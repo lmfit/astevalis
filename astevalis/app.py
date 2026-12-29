@@ -23,6 +23,7 @@ from wx import stc
 from .editor import editwindow
 from .completion import CompletionMixin
 from .crust import Crust
+from . import dispatcher
 from .theme import ThemeManager
 from .version import version
 from .interpreter import make_asteval
@@ -49,7 +50,6 @@ ID_FIND_PREV = wx.NewIdRef()
 ID_REPLACE = wx.NewIdRef()
 ID_ZOOM_IN = wx.NewIdRef()
 ID_ZOOM_OUT = wx.NewIdRef()
-ID_ZOOM_RESET = wx.NewIdRef()
 ID_LINENUMS = wx.NewIdRef()
 ID_WRAP = wx.NewIdRef()
 ID_WHITESPACE = wx.NewIdRef()
@@ -616,9 +616,8 @@ class AstevalisFrame(wx.Frame):
         mb.Append(m, '&Run')
 
         m = wx.Menu()
-        item(m, ID_ZOOM_IN, 'Zoom &In\tCtrl+=', lambda e: self._zoom(1))
-        item(m, ID_ZOOM_OUT, 'Zoom &Out\tCtrl+-', lambda e: self._zoom(-1))
-        item(m, ID_ZOOM_RESET, '&Actual Size\tCtrl+0', lambda e: self._zoom(0))
+        item(m, ID_ZOOM_IN, 'Increase FontSize\tCtrl+=', lambda e: self._zoom(1))
+        item(m, ID_ZOOM_OUT, 'Decrease FontSize\tCtrl+-', lambda e: self._zoom(-1))
         m.AppendSeparator()
         m.AppendCheckItem(ID_LINENUMS, 'Line &Numbers').Check(True)
         m.AppendSeparator()
@@ -706,10 +705,10 @@ class AstevalisFrame(wx.Frame):
             ed.SetFocus()
 
     def _zoom(self, step):
-        win = wx.Window.FindFocus()
-        targets = [win] if isinstance(win, stc.StyledTextCtrl) else self.editors()
-        for t in targets:
-            t.SetZoom(0 if step == 0 else t.GetZoom() + step)
+        if step > 0:
+            dispatcher.send(signal='FontIncrease')
+        else:
+            dispatcher.send(signal='FontDecrease')
 
     # -- file commands -------------------------------------------------
     def themeChanged(self, dark, p):

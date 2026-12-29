@@ -11,7 +11,7 @@ from wxutils.colors import register_darkdetect
 
 from . import dispatcher, frame
 from .filling import Filling
-from .shell import Shell
+from .shell import Shell, HELP_TEXT
 from .version import version
 from .theme import LIGHT, DARK
 
@@ -165,9 +165,37 @@ class Calltip(wx.TextCtrl):
         self.ShellClassName=ShellClassName
         dispatcher.connect(receiver=self.display, signal=self.ShellClassName+'.calltip')
 
+        dispatcher.connect(receiver=self._help, signal='Shell.Help')
+
+        dispatcher.connect(receiver=self._fontsizer, signal='FontIncrease')
+        dispatcher.connect(receiver=self._fontsizer, signal='FontDecrease')
+
         df = self.GetFont()
-        font = wx.Font(df.GetPointSize(), wx.FONTFAMILY_TELETYPE, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL)
+        self.SetFont(wx.Font(df.GetPointSize(), wx.FONTFAMILY_TELETYPE,
+                             wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
+
+
+    def _fontsizer(self, signal, event=None):
+        font = self.GetFont()
+        delta = 1 if signal == 'FontIncrease' else -1
+        font.SetPointSize(font.GetPointSize() + delta)
         self.SetFont(font)
+
+    def _help(self, signal, command=None, **kws):
+        calltip = None
+        if command is None:
+            calltip = HELP_TEXT
+        else:
+            if hasattr(command, '__doc__'):
+                calltip = command.__doc__
+            else:
+                try:
+                    calltip = command.__docstring__
+                except Exception:
+                    pass
+        if calltip is None:
+            calltip = f'No help available for {command}'
+        self.display(calltip)
 
     def display(self, calltip, force=False):
         """Receiver for this.calltip signal.
@@ -206,10 +234,20 @@ class SessionListing(wx.TextCtrl):
                            signal=self.ShellClassName+".clearHistory")
         dispatcher.connect(receiver=self.loadHistory,
                            signal=self.ShellClassName+".loadHistory")
+        dispatcher.connect(receiver=self._fontsizer, signal='FontIncrease')
+        dispatcher.connect(receiver=self._fontsizer, signal='FontDecrease')
 
         df = self.GetFont()
-        font = wx.Font(df.GetPointSize(), wx.FONTFAMILY_TELETYPE, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL)
+        self.SetFont(wx.Font(df.GetPointSize(), wx.FONTFAMILY_TELETYPE,
+                             wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
+
+
+    def _fontsizer(self, signal, event=None):
+        font = self.GetFont()
+        delta = 1 if signal == 'FontIncrease' else -1
+        font.SetPointSize(font.GetPointSize() + delta)
         self.SetFont(font)
+
 
 
     def _disconnect(self):

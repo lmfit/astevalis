@@ -42,7 +42,12 @@ def make_asteval(writer=None, err_writer=None):
     aeval.symtable['hasattr'] = hasattr
     aeval.symtable['np'] = np
     aeval.symtable['math'] = math
+    aeval.symtable['help'] = help
     return aeval
+
+def help(obj=None):
+    """help for object"""
+    dispatcher.send(signal='Shell.Help', sender=None, command=obj)
 
 class Interpreter:
     """Interactive interpreter backed by asteval."""
